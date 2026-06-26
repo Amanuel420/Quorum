@@ -1,0 +1,9 @@
+# Web framework + server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Async HTTP client used to call Finnhub and Gemini
+httpx==0.28.1
+
+# Loads variables from a local .env file into the environment
+python-dotenv==1.0.1

@@ -1,0 +1,19 @@
+# Secrets — never commit your real keys
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local database file
+*.db
+
+# Cached congress-legislators dataset (re-downloaded automatically)
+parties_cache.json
+
+# OS junk
+.DS_Store
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json

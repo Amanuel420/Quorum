@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quorum — follow the smart money</title>
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ============================ TOP NAV ============================ -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="logo">◧</span>
+        Quorum <small>· follow the smart money</small>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="feed">Feed</button>
+        <button class="tab-btn" data-tab="people">People</button>
+        <button class="tab-btn" data-tab="news">News</button>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div class="nav-avatar" title="You">Me</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================== FEED ============================== -->
+    <section id="tab-feed" class="tab-panel active">
+      <div class="panel-head">
+        <h1>Your feed</h1>
+        <p>Recent trades from the members of Congress you follow.</p>
+      </div>
+      <div id="feed-status" class="status"></div>
+      <div id="feed-list"></div>
+    </section>
+
+    <!-- ============================= PEOPLE ============================= -->
+    <section id="tab-people" class="tab-panel">
+      <div class="panel-head">
+        <h1>People</h1>
+        <p>Find and follow members of Congress to fill your feed.</p>
+      </div>
+
+      <div class="search">
+        <input id="people-search" type="text" placeholder="Search members by name…" autocomplete="off" />
+      </div>
+
+      <div class="section-title">
+        <h2>Suggested to follow</h2>
+        <button class="btn btn-ghost btn-sm" id="refresh-people" type="button">Refresh</button>
+      </div>
+      <div id="suggested-list"></div>
+
+      <div class="section-title"><h2 id="all-people-title">All traders</h2></div>
+      <div id="people-list"></div>
+    </section>
+
+    <!-- ============================== NEWS ============================== -->
+    <section id="tab-news" class="tab-panel">
+      <div class="panel-head">
+        <h1>Watchlist &amp; news</h1>
+        <p>AI-rated company news for the tickers you track. HIGH first.</p>
+      </div>
+
+      <div class="card">
+        <form id="add-ticker-form" class="inline-form">
+          <input id="ticker-input" class="text-input" type="text" placeholder="Add a ticker, e.g. MSFT" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <ul id="watchlist" class="chips"></ul>
+      </div>
+
+      <div class="section-title">
+        <h2>Latest news</h2>
+        <button class="btn btn-ghost btn-sm" id="refresh-news" type="button">Refresh news</button>
+      </div>
+      <div id="news-status" class="status"></div>
+      <div id="news-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

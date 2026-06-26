@@ -1,0 +1,300 @@
+/* =========================================================================
+   Quorum — design system
+   A clean, modern, social-app look: light, airy, rounded cards, soft shadows,
+   one confident accent color, and a single friendly typeface.
+   Plain CSS (CSS variables + fl/grid). No framework, no build step.
+   ========================================================================= */
+
+:root {
+  /* Brand + accent */
+  --accent: #5b5bd6;          /* confident indigo */
+  --accent-weak: #ececfb;     /* tinted background for accent surfaces */
+  --accent-ink: #3b35b0;
+
+  /* Neutrals */
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --border: #ececf1;
+  --ink: #16161d;             /* primary text */
+  --ink-soft: #6b6b78;        /* secondary text */
+  --ink-faint: #9a9aa6;
+
+  /* Semantic */
+  --up: #18a058;              /* positive return */
+  --up-weak: #e6f6ed;
+  --down: #e03e3e;            /* negative return */
+  --down-weak: #fdeaea;
+
+  /* Shape + depth */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 16, 29, 0.04), 0 8px 24px rgba(16, 16, 29, 0.06);
+  --shadow-hover: 0 2px 4px rgba(16, 16, 29, 0.06), 0 12px 32px rgba(16, 16, 29, 0.10);
+
+  --maxw: 640px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- Top nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.brand .logo {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.brand small { color: var(--ink-faint); font-weight: 600; font-size: 12px; }
+
+.tabs { display: flex; gap: 4px; margin-left: 8px; }
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { background: var(--accent-weak); color: var(--accent-ink); }
+.tab-btn.active { background: var(--accent); color: #fff; }
+
+.nav-spacer { flex: 1; }
+.nav-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #8a7bff);
+  color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- Layout */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+.tab-panel { display: none; animation: fade 0.25s ease; }
+.tab-panel.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.panel-head { margin: 0 0 6px; }
+.panel-head h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+.panel-head p { margin: 4px 0 20px; color: var(--ink-soft); }
+
+.section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 28px 0 12px;
+}
+.section-title h2 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+
+/* ---------------------------------------------------------------- Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.card + .card { margin-top: 14px; }
+
+/* ---------------------------------------------------------------- Buttons */
+.btn {
+  font: inherit; font-weight: 700; font-size: 14px;
+  border: none; border-radius: 999px; cursor: pointer;
+  padding: 9px 18px;
+  transition: transform 0.08s, background 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-ghost { background: var(--accent-weak); color: var(--accent-ink); }
+.btn-ghost:hover { background: #e0e0fa; }
+.btn-following { background: var(--surface); color: var(--ink-soft); border: 1px solid var(--border); }
+.btn-following:hover { background: var(--down-weak); color: var(--down); border-color: var(--down-weak); }
+/* Swap the label "Following" -> "Unfollow" on hover. */
+.btn-following .lbl-unfollow { display: none; }
+.btn-following:hover .lbl-following { display: none; }
+.btn-following:hover .lbl-unfollow { display: inline; }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+
+/* ---------------------------------------------------------------- Inputs */
+.search {
+  position: relative; margin-bottom: 8px;
+}
+.search input, .text-input {
+  width: 100%;
+  font: inherit; font-size: 15px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border 0.15s, box-shadow 0.15s;
+}
+.search input:focus, .text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-weak);
+}
+.inline-form { display: flex; gap: 10px; }
+.inline-form .text-input { border-radius: var(--radius-sm); }
+
+/* ---------------------------------------------------------------- Avatar */
+.avatar {
+  position: relative; overflow: hidden;
+  flex: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.avatar.sm { width: 38px; height: 38px; font-size: 14px; }
+/* Official headshot layered over the initials; clipped to the circle. */
+.avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------------------------------------------------------------- Profile card */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.profile {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.profile-top { display: flex; align-items: center; gap: 12px; }
+.profile-id { min-width: 0; }
+.profile-id .name { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-id .meta { color: var(--ink-soft); font-size: 13px; }
+
+.stats { display: flex; gap: 16px; }
+.stat .num { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.stat .lbl { color: var(--ink-faint); font-size: 12px; font-weight: 600; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-weak); color: var(--accent-ink);
+}
+
+/* return badge */
+.ret { font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.ret.up { background: var(--up-weak); color: var(--up); }
+.ret.down { background: var(--down-weak); color: var(--down); }
+.ret.flat { background: #f0f0f4; color: var(--ink-soft); }
+
+/* ---------------------------------------------------------------- Feed post */
+.post { display: flex; gap: 12px; }
+.post-body { flex: 1; min-width: 0; }
+.post-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.post-head .name { font-weight: 700; }
+.post-head .when { color: var(--ink-faint); font-size: 13px; }
+.post-follow { margin-left: auto; }
+.post-line { margin: 6px 0 10px; color: var(--ink-soft); font-size: 14px; }
+.post-ticker { font-weight: 800; color: var(--ink); }
+.tag { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+.tag.buy { background: var(--up-weak); color: var(--up); }
+.tag.sell { background: var(--down-weak); color: var(--down); }
+/* Party affiliation pill — blue/red/grey, matching US convention. */
+.party { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; vertical-align: middle; white-space: nowrap; }
+.party.dem { background: #e6efff; color: #1d4ed8; }
+.party.rep { background: #ffe6e6; color: #c62828; }
+.party.ind { background: #efedf7; color: #5a4fa0; }
+.post-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.muted { color: var(--ink-faint); font-size: 13px; }
+/* Sample-data notice shown when the live feed is temporarily unavailable. */
+.demo-banner {
+  background: #fff6e0; color: #8a5a00; border: 1px solid #f0d48a;
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+  font-size: 13px; font-weight: 500; line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- News */
+.news-item { display: flex; gap: 12px; }
+.imp-rail { flex: none; width: 4px; border-radius: 4px; }
+.imp-HIGH .imp-rail { background: var(--down); }
+.imp-MEDIUM .imp-rail { background: #e8a33d; }
+.imp-LOW .imp-rail { background: #cfcfd8; }
+.news-body { flex: 1; min-width: 0; }
+.news-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #fff; letter-spacing: 0.02em; }
+.badge.HIGH { background: var(--down); }
+.badge.MEDIUM { background: #e8a33d; }
+.badge.LOW { background: #b6b6c0; }
+.news-body a { color: var(--ink); text-decoration: none; font-weight: 700; }
+.news-body a:hover { color: var(--accent); }
+.news-reason { color: var(--ink-soft); font-size: 14px; margin: 4px 0 0; }
+.news-meta { color: var(--ink-faint); font-size: 12px; margin-top: 6px; }
+
+/* watchlist chips */
+.chips { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--accent-weak); color: var(--accent-ink);
+  border-radius: 999px; padding: 7px 8px 7px 14px; font-weight: 700; font-size: 14px;
+}
+.chips li button { border: none; background: transparent; color: var(--accent-ink); cursor: pointer; font-size: 16px; line-height: 1; opacity: 0.6; }
+.chips li button:hover { opacity: 1; color: var(--down); }
+
+/* ---------------------------------------------------------------- States */
+.status { color: var(--ink-soft); min-height: 20px; font-size: 14px; }
+.status.error { color: var(--down); }
+.empty {
+  text-align: center; color: var(--ink-faint);
+  padding: 40px 20px; font-size: 15px;
+}
+.empty .big { font-size: 30px; display: block; margin-bottom: 8px; }
+.spinner {
+  width: 22px; height: 22px; margin: 30px auto; display: block;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  border-radius: 50%; animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.note {
+  background: var(--accent-weak); color: var(--accent-ink);
+  border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
+}
+
+/* ---------------------------------------------------------------- Responsive */
+@media (max-width: 560px) {
+  .nav-inner { flex-wrap: wrap; gap: 10px; }
+  .tabs { order: 3; width: 100%; justify-content: space-between; }
+  .tab-btn { flex: 1; padding: 8px 6px; font-size: 14px; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .brand small { display: none; }
+}
